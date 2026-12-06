@@ -1,3 +1,9 @@
+## [7.6.2] - 2026-12-06
+
+### Changed
+* Bump `nylo_support` dependency from `^7.38.1` to `^7.38.2`, which brings `get_time_ago` ^3.0.2, `error_stack` ^2.2.0, `material_ui` ^1.12.0 and `cupertino_ui` ^1.1.7
+* Dependencies - `error_stack` ^2.2.0, `material_ui` ^1.12.0 and `flutter_local_notifications` ^22.3.2, with `patrol` ^4.12.0 for development
+
 ## [7.6.1] - 2026-11-15
 
 ### Changed
