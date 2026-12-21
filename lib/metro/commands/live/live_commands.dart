@@ -2750,7 +2750,13 @@ Future<Map<String, Object?>> _takeNativeScreenshot(
       // Give the device a moment to draw it.
       await processes.delay(const Duration(milliseconds: 500));
     }
-    await recorder.screenshot(path);
+    final Future<void> Function() restoreScreenPolicy =
+        await _liftScreenPolicy(app, processes);
+    try {
+      await recorder.screenshot(path);
+    } finally {
+      await restoreScreenPolicy();
+    }
   } catch (_) {
     if (file.existsSync() && file.lengthSync() == 0) file.deleteSync();
     rethrow;
@@ -3517,11 +3523,13 @@ Future<int> playLivePlaybooks(
       }
 
       Future<void> Function()? restoreStatusBar;
+      Future<void> Function()? restoreScreenPolicy;
       try {
         if (cleanStatusBar) {
           restoreStatusBar = await recorder!.cleanStatusBar();
         }
         if (recording != null) {
+          restoreScreenPolicy = await _liftScreenPolicy(app, processes);
           await recording.start();
           print(LiveBlock()..note('Recording ${app.device}'));
           await processes.delay(record!.preRoll);
@@ -3718,7 +3726,12 @@ Future<int> playLivePlaybooks(
           }
         }
         // A run that ended early, e.g. the app disconnecting, is still saved.
-        await save();
+        try {
+          await save();
+        } finally {
+          // Put the app's screen policy back even if saving fails.
+          await restoreScreenPolicy?.call();
+        }
         try {
           await restoreStatusBar?.call();
         } catch (_) {
@@ -4283,6 +4296,38 @@ void renderSnapshotWarnings(LiveBlock block, LiveSnapshot snapshot) {
 
 void _requireSnapshots(LiveApp app) =>
     _requireProtocol(app, 2, 'storage snapshots');
+
+/// Lifts the app's screen policies while Metro captures the device's screen,
+/// so a native screenshot or recording isn't black or covered, and returns
+/// a function that puts them back.
+///
+/// Debug builds only, and only apps on protocol 15 or later; anything else
+/// gets a function that does nothing.
+Future<Future<void> Function()> _liftScreenPolicy(
+  LiveApp app,
+  LiveProcesses processes,
+) async {
+  final Object? protocol = app.status['protocol'];
+  if (protocol is! num || protocol < 15) return () async {};
+  try {
+    final Map<String, Object?> lifted = _map(
+      await app.call('screenpolicy.pause', {'paused': true}),
+    );
+    if (lifted['active'] == true) {
+      // Give the app a frame to take its privacy view down.
+      await processes.delay(const Duration(milliseconds: 300));
+    }
+  } catch (_) {
+    return () async {};
+  }
+  return () async {
+    try {
+      await app.call('screenpolicy.pause', {'paused': false});
+    } catch (_) {
+      // The app may have gone; nothing to put back.
+    }
+  };
+}
 
 /// Stops a command the running app is too old to answer.
 ///
