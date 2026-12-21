@@ -29,6 +29,7 @@ All commands:
   make:controller
   make:event
   make:route_guard
+  make:screen_policy
   make:config
   make:interceptor
   make:command

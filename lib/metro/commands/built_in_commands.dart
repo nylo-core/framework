@@ -21,6 +21,7 @@ import 'make/page.dart' as make_page;
 import 'make/playbook.dart' as make_playbook;
 import 'make/provider.dart' as make_provider;
 import 'make/route_guard.dart' as make_route_guard;
+import 'make/screen_policy.dart' as make_screen_policy;
 import 'make/seeder.dart' as make_seeder;
 import 'make/state_managed_widget.dart' as make_state_managed_widget;
 import 'make/stateful_widget.dart' as make_stateful_widget;
@@ -51,6 +52,7 @@ final Map<String, Future<void> Function(List<String>)> builtInCommands = {
   'make:playbook': make_playbook.main,
   'make:provider': make_provider.main,
   'make:route_guard': make_route_guard.main,
+  'make:screen_policy': make_screen_policy.main,
   'make:seeder': make_seeder.main,
   'make:state_managed_widget': make_state_managed_widget.main,
   'make:stateful_widget': make_stateful_widget.main,
