@@ -2750,8 +2750,10 @@ Future<Map<String, Object?>> _takeNativeScreenshot(
       // Give the device a moment to draw it.
       await processes.delay(const Duration(milliseconds: 500));
     }
-    final Future<void> Function() restoreScreenPolicy =
-        await _liftScreenPolicy(app, processes);
+    final Future<void> Function() restoreScreenPolicy = await _liftScreenPolicy(
+      app,
+      processes,
+    );
     try {
       await recorder.screenshot(path);
     } finally {

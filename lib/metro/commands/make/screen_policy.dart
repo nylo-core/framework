@@ -16,11 +16,7 @@ class _MakeScreenPolicyCommand extends NyCustomCommand {
 
   @override
   CommandBuilder builder(CommandBuilder command) {
-    command.addFlag(
-      "help",
-      abbr: "h",
-      help: "e.g. make:screen_policy banking",
-    );
+    command.addFlag("help", abbr: "h", help: "e.g. make:screen_policy banking");
     command.addFlag(
       "force",
       abbr: "f",

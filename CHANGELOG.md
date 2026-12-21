@@ -1,3 +1,19 @@
+## [7.7.0] - 2026-12-22
+
+### Added
+* `metro make:screen_policy <name>` creates a screen policy in `lib/app/policies/`
+* Native screenshots (`screenshot --native`, playbook native shots) and playbook recordings lift the app's screen policy while they capture and put it back after, on apps using Nylo Live protocol 15 or later
+
+### Fixed
+* `metro make:playbook` documents the `--screenshots`, `--locales all` and `--store` ways to play a playbook in the generated file
+
+### Changed
+* Bump `nylo_support` dependency from `^7.38.2` to `^7.39.0`, which brings:
+  * Screen policies: block screenshots and recordings with `.screenPolicy()` on routes, `'screen_policy'` on route groups, `screenPolicy` on pages or `ScreenPolicyScope`, with privacy views, and `configure(screenPolicy:)` for the app's default
+  * Capture events with `nylo.useScreenPolicy(detectCaptures: true)`, `onScreenCapture` on pages and `ScreenCaptureEvent`
+  * `nylo_support` is now a Flutter plugin with native Android and iOS code
+  * `FakeScreenPolicyDriver` and `ScreenPolicy.simulateCapture` for tests
+
 ## [7.6.2] - 2026-12-06
 
 ### Changed

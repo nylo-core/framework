@@ -7,7 +7,10 @@ void main() {
     final String stub = screenPolicyStub(ReCase('banking'));
 
     test('makes a const ScreenPolicy subclass', () {
-      expect(stub, contains('class BankingScreenPolicy extends ScreenPolicy {'));
+      expect(
+        stub,
+        contains('class BankingScreenPolicy extends ScreenPolicy {'),
+      );
       expect(stub, contains('const BankingScreenPolicy();'));
     });
 
@@ -22,10 +25,7 @@ void main() {
     });
 
     test('shows how to use it on a route', () {
-      expect(
-        stub,
-        contains('.screenPolicy(const BankingScreenPolicy());'),
-      );
+      expect(stub, contains('.screenPolicy(const BankingScreenPolicy());'));
     });
   });
 }

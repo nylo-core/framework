@@ -49,6 +49,9 @@ import 'package:nylo_framework/playbook.dart';$imports
 /// Play it:                metro live:run playbook ${playbook.snakeCase}
 /// Change the pace:        metro live:run playbook ${playbook.snakeCase} --speed fast
 /// Record a video:         metro live:run playbook ${playbook.snakeCase} --record
+/// Screenshot every step:  metro live:run playbook ${playbook.snakeCase} --screenshots
+/// In every language:      metro live:run playbook ${playbook.snakeCase} --screenshots --locales all
+/// Store screenshots:      metro live:run playbook ${playbook.snakeCase} --store ios-6.9 --frame --locales all
 /// Inside metro live:      playbook ${playbook.snakeCase}
 class ${playbook.pascalCase}Playbook extends Playbook {
   @override

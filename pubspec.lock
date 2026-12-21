@@ -649,10 +649,10 @@ packages:
     dependency: "direct main"
     description:
       name: nylo_support
-      sha256: "91685f0e7570f2d8bf88d3a88108a3ff229de5483770723b77862ccb4acb5180"
+      sha256: "42044488ef7db2d60c3c9b56a37c0a4152a593a7150336d866b8a35f98ea8fc7"
       url: "https://pub.dev"
     source: hosted
-    version: "7.38.2"
+    version: "7.39.0"
   objective_c:
     dependency: transitive
     description:
