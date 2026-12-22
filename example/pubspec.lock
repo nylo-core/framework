@@ -555,15 +555,15 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "7.7.0"
+    version: "7.7.1"
   nylo_support:
     dependency: transitive
     description:
       name: nylo_support
-      sha256: "42044488ef7db2d60c3c9b56a37c0a4152a593a7150336d866b8a35f98ea8fc7"
+      sha256: "567d73fe1c688584fe481ac3bd3ef9198073eb1a2b468fe38b44072e27b00342"
       url: "https://pub.dev"
     source: hosted
-    version: "7.39.0"
+    version: "7.39.1"
   objective_c:
     dependency: transitive
     description:

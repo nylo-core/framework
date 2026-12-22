@@ -1,3 +1,10 @@
+## [7.7.1] - 2026-12-22
+
+### Changed
+* Bump `nylo_support` dependency from `^7.39.0` to `^7.39.1`, which brings:
+  * Pages keep their state when a screen policy switches on or off, such as returning to a protected page from an open one
+  * Opening or closing a page, sheet or dialog above one with a different screen policy no longer throws "widget tree was locked" or "setState() called during build"
+
 ## [7.7.0] - 2026-12-22
 
 ### Added
