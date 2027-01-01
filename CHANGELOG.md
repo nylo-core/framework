@@ -1,3 +1,9 @@
+## [7.7.2] - 2027-01-01
+
+### Changed
+
+* Updated the license year to 2027
+
 ## [7.7.1] - 2026-12-22
 
 ### Changed
